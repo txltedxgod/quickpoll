@@ -1,5 +1,7 @@
 # quickpoll
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Instant live polling and real-time voting web app with live bar updates and WebSockets.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
