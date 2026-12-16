@@ -2,7 +2,7 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Instant live polling and real-time voting web app with live bar updates and WebSockets.
+> Instant live polling and real-time voting web app with live bar updates, WebSockets, light/dark themes, and EN/UK localization.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
@@ -18,9 +18,9 @@
 ## Features
 
 - **Live Real-Time Broadcasting:** Instant percentage & progress bar animations via WebSockets.
-- **Fast Poll Creation:** Single-choice or multi-choice polls with 2–8 customizable options.
+- **Fast Poll Creation:** Single-choice or multi-choice polls with 2–10 customizable options.
 - **Instant Shareable Links:** Generate direct voting links (`?poll=xyz`) for quick sharing.
-- **Sleek Dark Theme:** Modern responsive UI styled with GitHub-inspired dark color tokens.
+- **Light & Dark Themes + EN/UK UI:** Responsive UI with persistent theme and language preferences in `localStorage`.
 - **Async Backend:** FastAPI with SQLAlchemy 2.0 and `aiosqlite`.
 
 ## Quick Start
@@ -45,6 +45,15 @@ uvicorn main:app --reload --port 8000
 cd ../frontend
 npm install
 npm run dev
+```
+
+Access the Vite dev server at `http://localhost:3000` (configured in `frontend/vite.config.js`, overriding Vite's default `5173`, with `/api` and `/ws` proxied to `http://localhost:8000`).
+
+### Running Tests
+
+```bash
+pip install -r backend/requirements-dev.txt
+pytest -v backend/tests/
 ```
 
 ## API Reference
