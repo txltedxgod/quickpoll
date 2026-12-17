@@ -2,65 +2,63 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Instant live polling and real-time voting web app with live bar updates, WebSockets, light/dark themes, and EN/UK localization.
+[![CI](https://github.com/txltedxgod/quickpoll/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/quickpoll/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
-[![WebSocket](https://img.shields.io/badge/WebSocket-Realtime-blueviolet?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite)](https://vitejs.dev)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+- **Live Real-Time Broadcasting:** Instant percentage & progress bar animations via WebSockets.
 
-`#polling-app` `#voting-system` `#websockets` `#react` `#fastapi` `#realtime` `#developer-tools`
+## Highlights
+
+- **Focused Python codebase** — structured around `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
+- **HTTP API** — exposes `4` documented route(s) including `GET /health`.
 
 ---
 
-## Features
+## Architecture
 
-- **Live Real-Time Broadcasting:** Instant percentage & progress bar animations via WebSockets.
-- **Fast Poll Creation:** Single-choice or multi-choice polls with 2–10 customizable options.
-- **Instant Shareable Links:** Generate direct voting links (`?poll=xyz`) for quick sharing.
-- **Light & Dark Themes + EN/UK UI:** Responsive UI with persistent theme and language preferences in `localStorage`.
-- **Async Backend:** FastAPI with SQLAlchemy 2.0 and `aiosqlite`.
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
 
-### With Docker Compose
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+backend/ (Dockerfile, database.py, main.py, models.py...)
+docker-compose.yml
+frontend/ (Dockerfile, index.html, package-lock.json, package.json...)
+pyproject.toml
+```
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+uvicorn backend.main:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-Access the frontend at `http://localhost:3000` (FastAPI backend running on `http://localhost:8000`).
+## API endpoints
 
-### Manual Setup
+- `GET /health`
+- `POST /api/polls`
+- `GET /api/polls/{poll_id}`
+- `POST /api/polls/{poll_id}/vote`
 
-```bash
-# Backend
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-
-# Frontend
-cd ../frontend
-npm install
-npm run dev
-```
-
-Access the Vite dev server at `http://localhost:3000` (configured in `frontend/vite.config.js`, overriding Vite's default `5173`, with `/api` and `/ws` proxied to `http://localhost:8000`).
-
-### Running Tests
+## Testing
 
 ```bash
-pip install -r backend/requirements-dev.txt
-pytest -v backend/tests/
+ruff check .
 ```
 
-## API Reference
+## License
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/polls` | Create a new poll |
-| `GET` | `/api/polls/:id` | Get poll questions, options, and vote tallies |
-| `POST` | `/api/polls/:id/vote` | Cast vote for option(s) and broadcast update |
-| `WS` | `/ws/polls/:id` | WebSocket stream for live vote counts |
+[MIT](LICENSE)

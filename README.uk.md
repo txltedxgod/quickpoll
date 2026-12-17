@@ -2,47 +2,61 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Вебзастосунок для миттєвих опитувань у реальному часі з живим оновленням результатів через WebSocket, світлою/темною темою та підтримкою EN/UK інтерфейсу.
-
-## Можливості
+[![CI](https://github.com/txltedxgod/quickpoll/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/quickpoll/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
 - **Оновлення в реальному часі:** Миттєва анімація відсотків і шкали голосів через WebSocket.
-- **Швидке створення опитувань:** Одиночний або множинний вибір із 2–10 варіантами відповіді.
-- **Прямі посилання:** Генерація короткого посилання (`?poll=xyz`) для поширення опитування.
-- **Світла й темна теми + EN/UK інтерфейс:** Адаптивний UI зі збереженням теми та мови в `localStorage`.
-- **Асинхронний бекенд:** FastAPI, SQLAlchemy 2.0 та `aiosqlite`.
+
+## Ключові особливості
+
+- **Чітка структура на Python** — основні компоненти зосереджені в `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
+- **HTTP API** — надає `4` маршрутів, зокрема `GET /health`.
+
+---
+
+## Архітектура
+
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
+
+## Структура проєкту
+
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+backend/ (Dockerfile, database.py, main.py, models.py...)
+docker-compose.yml
+frontend/ (Dockerfile, index.html, package-lock.json, package.json...)
+pyproject.toml
+```
 
 ## Швидкий старт
 
-### Через Docker Compose
+```bash
+pip install -r requirements.txt
+uvicorn backend.main:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-Фронтенд доступний на `http://localhost:3000`, FastAPI бекенд — на `http://localhost:8000`.
+## Ендпоїнти API
 
-### Локальний запуск
+- `GET /health`
+- `POST /api/polls`
+- `GET /api/polls/{poll_id}`
+- `POST /api/polls/{poll_id}/vote`
 
-```bash
-# Backend
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-
-# Frontend
-cd ../frontend
-npm install
-npm run dev
-```
-
-Vite dev-сервер відкриється на `http://localhost:3000` (порт задано у `frontend/vite.config.js` замість стандартного `5173`, із проксі `/api` та `/ws` на `http://localhost:8000`).
-
-### Запуск тестів
+## Тестування
 
 ```bash
-pip install -r backend/requirements-dev.txt
-pytest -v backend/tests/
+ruff check .
 ```
 
 ## Ліцензія
